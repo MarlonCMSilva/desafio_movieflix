@@ -11,8 +11,8 @@ import java.util.Optional;
 public interface ReviewRepository extends JpaRepository<Review, Long> {
 
 
-    @Query("SELECT obj FROM Review obj JOIN FETCH obj.movie WHERE obj.movie.id IN :movieId")
+    @Query("SELECT obj FROM Review obj JOIN FETCH obj.movie WHERE obj.movie.id IN (:id)")
     List<Review> searchReviewByMovieID(
-            @PathVariable Long movieId
+            @PathVariable Long id
     );
 }

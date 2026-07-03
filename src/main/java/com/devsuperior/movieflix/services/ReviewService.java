@@ -24,19 +24,20 @@ public class ReviewService {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired
+    private AuthService authService;
+
     @Transactional
     public ReviewDTO insert(ReviewDTO dto) {
 
         Review entity = new Review();
         entity.setText(dto.getText());
 
-        Movie movie = movieRepository.findById(dto.getMovieId())
-                .orElseThrow(() -> new ResourceNotFoundException("Filme nao encontrado"));
+        Movie movie = movieRepository.getReferenceById(dto.getMovieId());
         entity.setMovie(movie);
 
-        User user = userRepository.findById(dto.getUserId())
-                .orElseThrow(() -> new ResourceNotFoundException("Usuario nao encontrado"));
-        entity.setUser(user);
+        User userAuthenticated = authService.authenticated();
+        entity.setUser(userAuthenticated);
 
         entity = reviewRepository.save(entity);
         return new ReviewDTO(entity);

@@ -60,8 +60,8 @@ public class MovieService {
 
 
     @Transactional(readOnly = true)
-    public List<ReviewDTO> searchReviewByMovieId(Long movieIds) {
-        List<Review> reviews = reviewRepository.searchReviewByMovieID(movieIds);
+    public List<ReviewDTO> searchReviewByMovieId(Long id) {
+        List<Review> reviews = reviewRepository.searchReviewByMovieID(id);
         return reviews.stream().map(ReviewDTO::new).toList();
     }
 

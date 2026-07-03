@@ -14,9 +14,9 @@ public class ReviewDTO {
     private String text;
 
     @NotNull(message = "Campo requerido")
-    private Long movieId;    
-    
+    private Long movieId;
     private Long userId;
+
     private String userName;
     private String userEmail;
 

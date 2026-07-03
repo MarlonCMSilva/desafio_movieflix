@@ -1,7 +1,6 @@
 package com.devsuperior.movieflix.controllers;
 
 import com.devsuperior.movieflix.dto.ReviewDTO;
-import com.devsuperior.movieflix.services.AuthService;
 import com.devsuperior.movieflix.services.ReviewService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,10 +21,7 @@ public class ReviewController {
     @Autowired
     private ReviewService reviewService;
 
-    @Autowired
-    private AuthService authService;
-
-    @PreAuthorize("hasAnyRole('ROLE_VISITOR', 'ROLE_MEMBER')")
+    @PreAuthorize("hasAnyRole('ROLE_MEMBER')")
     @PostMapping
     public ResponseEntity<ReviewDTO> insert(@Valid @RequestBody ReviewDTO dto){
         dto = reviewService.insert(dto);

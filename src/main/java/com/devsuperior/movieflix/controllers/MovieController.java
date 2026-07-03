@@ -39,9 +39,9 @@ public class MovieController {
     }
 
     @PreAuthorize("hasAnyRole('ROLE_VISITOR', 'ROLE_MEMBER')")
-    @GetMapping(value = "/{movieId}/reviews")
-    public ResponseEntity<List<ReviewDTO>> searchReviewByMovieId(@PathVariable Long movieId) {
-        List<ReviewDTO> list = movieService.searchReviewByMovieId(movieId);
+    @GetMapping(value = "/{id}/reviews")
+    public ResponseEntity<List<ReviewDTO>> searchReviewByMovieId(@PathVariable Long id) {
+        List<ReviewDTO> list = movieService.searchReviewByMovieId(id);
         return ResponseEntity.ok().body(list);
     }
 
